@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Treningsdagbok</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b5fe0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Trening">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#0b5fe0,#0a2a66);--bg:light-dark(#fff,#08162f);--ink:light-dark(#0a1a38,#eef4ff);--soft:light-dark(#e8f1ff,#13294f);--mute:light-dark(#4a5b7c,#a9bbdc);--sun:#ffd21f;--act:light-dark(#0b5fe0,#7fb0ff);--onact:light-dark(#fff,#08162f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}h2{font-size:28px;margin-bottom:14px}h3{font-size:20px}
+p{margin:0}.mute{color:var(--mute);font-size:15px}[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--soft);padding:8px 14px;font-weight:600}
+input,textarea,select{width:100%;min-height:46px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);padding:10px 12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{width:100%;min-height:54px;background:var(--act);color:var(--onact);font-size:18px}.go:disabled{opacity:.45}
+.wrap{max-width:680px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>header{background:var(--sky);color:#fff;padding-top:20px}header h1{font-size:34px}#sum{font-size:17px;margin-top:4px}#hill{display:block;width:100%;height:auto;margin:2px 0 -2px;position:relative}#hill text{font:600 13px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;padding-block:8px}nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}nav a{display:grid;place-items:center;min-height:46px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}nav a[aria-current]{background:var(--sun);color:#0a1a38}</style>
+<header><div class="wrap"><h1>Treningsdagbok</h1><p id="sum">Uka di i bakken</p></div>
+<div style="max-width:680px;margin:auto"><svg id="hill" viewBox="0 0 360 166" role="img" aria-label="Treningen denne uka, dag for dag"><path d="M0 20C120 25 240 115 360 125V166H0Z" fill="var(--bg)"/><g id="dots"></g></svg></div></header>
+<nav aria-label="Sider"><div class="wrap"><a href="#dagbok">Dagbok</a><a href="#plan">Plan</a><a href="#del">Send</a></div></nav>
+
+<style>main{padding-block:16px 110px}section{display:grid;gap:18px}.f>b{display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sp button{flex:1 1 30%;padding-inline:4px;white-space:nowrap}.sp i,.row i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-block:12px;border-top:2px solid var(--soft)}.row p{overflow-wrap:anywhere}.row .b{display:flex;gap:6px;flex-wrap:wrap;align-content:start}.row ol{margin:6px 0 0;padding-left:20px}
+#msg{background:var(--sun);color:#0a1a38;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:648px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;min-height:56px;z-index:3}#toast button{background:var(--sun);color:#0a1a38}
+#prev{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:14px;padding:16px}#wk button[aria-pressed=true]{background:var(--ink);color:var(--bg)}</style>
+<main class="wrap"><p id="msg" role="status" hidden></p>
+
+<section id="s-dagbok"><form id="log" style="display:grid;gap:18px"><h2 id="logh" style="margin:0">Hva har du trent?</h2>
+<div class="chips sp" data-k="sport" role="group" aria-label="Idrett"></div>
+<div class="f"><b>Hvor lenge?</b><div class="chips" data-k="min"></div></div>
+<div class="f"><b>Hvordan føltes det?</b><div class="chips" data-k="feel"></div></div>
+<details id="more"><summary style="min-height:44px;padding-block:10px;font-weight:600;cursor:pointer">Annen dag eller notat</summary><div style="display:grid;gap:12px"><label>Dag<input type="date" id="ldate"></label><label>Notat<textarea id="lnote" rows="2" maxlength="500" placeholder="Hva gikk bra?"></textarea></label></div></details>
+<button class="go" id="lsave" disabled>Lagre økta</button><button type="button" id="lcancel" hidden>Avbryt endring</button></form>
+<div><h2>Siste økter</h2><div id="logs"></div></div></section>
+
+<section id="s-plan" hidden><div><h2>Dette skal du trene</h2><div id="plans"></div></div>
+<form id="plan" style="display:grid;gap:18px"><h2 id="planh" style="margin:0">Legg inn en plan</h2>
+<div class="chips sp" data-k="sport" role="group" aria-label="Idrett"></div>
+<div class="f"><b>Når?</b><div class="chips" id="pdays"></div></div>
+<label>Eller velg dato<input type="date" id="pdate"></label>
+<div class="f"><b>Hvor lenge?</b><div class="chips" data-k="min"></div></div>
+<label>Hva skal du gjøre?<textarea id="ptext" rows="4" maxlength="1500" placeholder="Skriv selv, eller lim inn en plan du har fått"></textarea></label>
+<button class="go" id="psave" disabled>Lagre planen</button><button type="button" id="pcancel" hidden>Avbryt endring</button></form></section>
+
+<section id="s-del" hidden><div style="display:grid;gap:14px"><h2 style="margin:0">Send uka</h2>
+<div class="chips" id="wk"></div><p id="prev"></p>
+<button class="go" id="send">Send</button><p class="mute">Du ser over hvem det sendes til før noe går ut. Teksten over er alt som deles.</p></div>
+<div style="display:grid;gap:12px"><h2 style="margin:0">Ta vare på dagboka</h2><p>Øktene ligger bare på denne telefonen. Lagre en kopi av og til, så mister du dem ikke.</p><p class="mute" id="last"></p>
+<button id="save">Lagre en kopi</button><button id="load">Hent inn en kopi</button><input type="file" id="file" hidden></div></section></main>
+<div id="toast" role="status" hidden><span></span><button hidden>Angre</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const SP={kombinert:['Kombinert','#e5383b'],hopp:['Hopp','#ff9f1c'],langrenn:['Langrenn','#18a5d6'],fotball:['Fotball','#2ba84a'],styrke:['Styrke','#c2559d'],annet:['Annet','#8290a8']};
+const MIN=[30,45,60,75,90,120],FEEL=['Tungt','Helt ok','Bra','Toppen'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=(n,b=new Date)=>{const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+n);return d},pd=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const nice=s=>{const t=iso(new Date);if(s===t)return'I dag';if(s===iso(day(-1)))return'I går';if(s===iso(day(1)))return'I morgen';const x=pd(s).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});return x[0].toUpperCase()+x.slice(1)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),sp=k=>SP[k]||SP.annet;
+const KEY='treningsdagbok-v1',D={entries:[],plans:[]};
+// Alt lagres i nettleseren på denne telefonen. Ingenting sendes til en server.
+function read(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const c in D)D[c]=Array.isArray(o[c])?o[c]:[];sort();return true}catch(e){return false}}
+function sort(){D.entries.sort((a,b)=>a.date===b.date?(b.at||0)-(a.at||0):a.date<b.date?1:-1)}
+function write(c,list){localStorage.setItem(KEY,JSON.stringify({...D,[c]:list}));D[c]=list;sort();draw()}
+const db={doc:p=>{const[c,id]=p.split('/');return{set:async v=>{read();write(c,[...D[c].filter(x=>x.id!==id),{...v,id}])},delete:async()=>{read();write(c,D[c].filter(x=>x.id!==id))}}}};
+const S={log:{},plan:{}};let back=0;
+
+function chips(){for(const el of document.querySelectorAll('[data-k]')){const f=el.closest('form').id,k=el.dataset.k,v=S[f][k];
+ const o=k==='sport'?Object.keys(SP):k==='min'?MIN:FEEL;
+ el.innerHTML=o.map(x=>`<button type="button" data-v="${x}" aria-pressed="${v===x}">${k==='sport'?`<i style="background:${SP[x][1]}"></i>${SP[x][0]}`:k==='min'?x+' min':x}</button>`).join('')}
+ $('pdays').innerHTML=[0,1,2,3,4,5,6].map(n=>{const d=iso(day(n));return`<button type="button" data-d="${d}" aria-pressed="${$('pdate').value===d}">${n<2?nice(d):pd(d).toLocaleDateString('nb-NO',{weekday:'long'})}</button>`}).join('');
+ $('lsave').disabled=!db||!(S.log.sport&&S.log.min&&S.log.feel);$('psave').disabled=!db||!(S.plan.sport&&S.plan.min&&$('pdate').value);
+ $('logh').textContent=S.log.id?'Endre økta':'Hva har du trent?';$('lcancel').hidden=!S.log.id;$('planh').textContent=S.plan.id?'Endre planen':'Legg inn en plan';$('pcancel').hidden=!S.plan.id;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k] button');if(!b)return;const p=b.parentNode,k=p.dataset.k,f=p.closest('form').id;S[f][k]=k==='min'?+b.dataset.v:b.dataset.v;const v=b.dataset.v;chips();p.querySelector(`[data-v="${v}"]`).focus()});
+$('pdays').onclick=e=>{const d=e.target.dataset.d;if(d){$('pdate').value=d;chips()}};$('pdate').oninput=chips;
+
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const body=t=>{const l=lines(t);return l.length>1?`<ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:l.length?`<p>${esc(l[0])}</p>`:''};
+const row=(x,sub,txt,btn)=>`<div class="row"><div><h3><i style="background:${sp(x.sport)[1]}"></i>${esc(x.title||sp(x.sport)[0])}</h3><p class="mute">${sub}</p>${body(txt)}</div><div class="b">${btn.map(([a,t])=>`<button data-a="${a}" data-id="${esc(x.id)}">${t}</button>`).join('')}</div></div>`;
+function draw(){
+ $('logs').innerHTML=D.entries.slice(0,60).map(x=>row(x,`${esc(nice(x.date))}, ${esc(x.min)} min, ${esc(String(x.feel||'').toLowerCase())}`,x.note,[['le','Endre'],['ld','Slett']])).join('')||'<p class="mute">Ingen økter ennå. Den første tar tre trykk.</p>';
+ const op=D.plans.filter(p=>!p.done).sort((a,b)=>a.date<b.date?-1:1),t=iso(new Date);
+ $('plans').innerHTML=op.map(x=>row(x,`${esc(nice(x.date))}${x.date<t?' (ikke gjort)':''}, ${esc(x.min)} min`,x.text,[['pk','Gjort'],['pe','Endre'],['px','Slett']])).join('')||'<p class="mute">Ingen planer ennå. Lag en under, eller lim inn en du har fått.</p>';
+ const n=new Date,mon=day(-((n.getDay()+6)%7));let g='',tot=0,c=0;
+ for(let i=0;i<7;i++){const d=iso(day(i,mon)),es=D.entries.filter(e=>e.date===d),m=es.reduce((a,e)=>a+(+e.min||0),0),pl=op.some(p=>p.date===d),u=(i+.5)/7,v=1-u;tot+=m;c+=es.length;
+  const x=360*u,y=v**3*20+3*v*v*u*25+3*v*u*u*115+u**3*125,r=m?Math.min(16,8+m/12):6;
+  g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${m?'#ffd21f':'var(--bg)'}" stroke="${pl&&!m?'#ffd21f':'var(--ink)'}" stroke-width="${pl&&!m?4:2}"/><text x="${x}" y="${y+33}"${d===t?' text-decoration="underline"':''}>${['Man','Tir','Ons','Tor','Fre','Lør','Søn'][i]}</text>`}
+ $('dots').innerHTML=g;const h=Math.floor(tot/60),q=tot%60;$('sum').textContent=c?`${c} ${c===1?'økt':'økter'} denne uka, ${[h?h+' t':'',q?q+' min':''].filter(Boolean).join(' ')}`:'Ingen økter denne uka ennå';share()}
+
+let tt;function toast(m,undo){const[s,b]=$('toast').children;s.textContent=m;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+async function put(c,id,v){try{const{id:_,...r}=v;await db.doc(c+'/'+id).set(r);return true}catch(e){toast('Kunne ikke lagre. Prøv igjen.');return false}}
+async function del(c,id){const o=D[c].find(x=>x.id===id);try{await db.doc(c+'/'+id).delete();toast('Slettet',()=>put(c,id,o))}catch(e){toast('Kunne ikke slette. Prøv igjen.')}}
+function resetLog(){S.log={};$('ldate').value='';$('lnote').value='';$('more').open=false;chips()}
+function resetPlan(){S.plan={};$('pdate').value='';$('ptext').value='';chips()}
+$('lcancel').onclick=resetLog;$('pcancel').onclick=resetPlan;
+let saving=false;const once=f=>async e=>{e.preventDefault();if(saving)return;saving=true;try{await f()}finally{saving=false}};
+$('log').onsubmit=once(async()=>{const l=S.log,old=D.entries.find(x=>x.id===l.id)||{};if(await put('entries',l.id||uid(),{...old,sport:l.sport,min:l.min,feel:l.feel,date:$('ldate').value||iso(new Date),note:$('lnote').value.trim(),at:old.at||Date.now()})){resetLog();toast('Lagret. Bra jobba!')}});
+$('plan').onsubmit=once(async()=>{const p=S.plan,old=D.plans.find(x=>x.id===p.id)||{};if(await put('plans',p.id||uid(),{...old,sport:p.sport,min:p.min,date:$('pdate').value,text:$('ptext').value.trim(),done:false})){resetPlan();toast('Planen er lagret')}});
+document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!db)return;const{a,id}=b.dataset;
+ if(a==='ld')del('entries',id);if(a==='px')del('plans',id);
+ if(a==='le'){const x=D.entries.find(x=>x.id===id);S.log={id,sport:x.sport,min:x.min,feel:x.feel};$('ldate').value=x.date;$('lnote').value=x.note||'';$('more').open=true;chips();$('log').scrollIntoView()}
+ if(a==='pe'){const x=D.plans.find(x=>x.id===id);S.plan={id,sport:x.sport,min:x.min};$('pdate').value=x.date;$('ptext').value=x.text||'';chips();$('plan').scrollIntoView()}
+ if(a==='pk'){const x=D.plans.find(x=>x.id===id),t=iso(new Date);b.disabled=true;
+  if(await put('entries','p-'+id,{sport:x.sport,min:x.min,feel:'Bra',date:x.date<t?x.date:t,title:x.title||'',note:'',at:Date.now()})&&await put('plans',id,{...x,done:true}))toast('Flyttet til dagboka. Trykk Endre der om det føltes annerledes.');else b.disabled=false}});
+
+function text(){const n=new Date,mon=day(-((n.getDay()+6)%7)-7*back),a=iso(mon),b=iso(day(6,mon)),f=(d,o)=>pd(d).toLocaleDateString('nb-NO',o),dm={day:'numeric',month:'long'},wd={weekday:'long',day:'numeric',month:'short'};
+ const es=D.entries.filter(e=>e.date>=a&&e.date<=b).reverse(),m=es.reduce((t,e)=>t+(+e.min||0),0),ps=D.plans.filter(p=>!p.done&&p.date>=a&&(back?p.date<=b:true)).sort((x,y)=>x.date<y.date?-1:1);
+ return`Treningsuka ${f(a,dm)} til ${f(b,dm)}\n${es.length} ${es.length===1?'økt':'økter'}, ${m} minutter\n`+es.map(e=>`\n${f(e.date,wd)}: ${sp(e.sport)[0]}${e.title?' ('+e.title+')':''}, ${e.min} min, ${String(e.feel||'').toLowerCase()}${e.note?'\n  '+e.note:''}`).join('')+(ps.length?'\n\nPlanlagt:'+ps.map(p=>`\n${f(p.date,wd)}: ${sp(p.sport)[0]}, ${p.min} min`).join(''):'')}
+function share(){$('wk').innerHTML=['Denne uka','Forrige uke'].map((t,i)=>`<button data-w="${i}" aria-pressed="${back===i}">${t}</button>`).join('');$('prev').textContent=text();let l='';try{l=localStorage.getItem(KEY+'-kopi')}catch(e){}$('last').textContent=l?'Siste kopi: '+nice(l).toLowerCase():'Du har ikke lagret noen kopi ennå.'}
+$('wk').onclick=e=>{if(e.target.dataset.w){back=+e.target.dataset.w;share()}};
+$('send').onclick=async()=>{const t=text();try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast('Kopiert. Lim det inn i en melding.')}catch(e){toast('Fikk ikke delt. Hold på teksten for å kopiere den.')}};
+$('save').onclick=async()=>{const t=iso(new Date),file=new File([JSON.stringify({app:KEY,...D})],`treningsdagbok-${t}.txt`,{type:'text/plain'});
+ try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}localStorage.setItem(KEY+'-kopi',t);share()}catch(e){if(e.name!=='AbortError')toast('Fikk ikke lagret kopien. Prøv igjen.')}};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!==KEY)throw 0;let n=0;read();const next={};
+  for(const c in D){const have=new Set(D[c].map(x=>x.id)),add=(Array.isArray(o[c])?o[c]:[]).filter(x=>x&&typeof x.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&!have.has(x.id));n+=add.length;next[c]=[...D[c],...add]}
+  for(const c in next)write(c,next[c]);toast(n?n+' økter og planer hentet inn':'Alt i kopien finnes her fra før')}catch(e){toast('Dette er ikke en kopi fra dagboka.')}};
+
+function route(){const h=['dagbok','plan','del'].includes(location.hash.slice(1))?location.hash.slice(1):'dagbok';for(const n of['dagbok','plan','del'])$('s-'+n).hidden=n!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const ok=read();if(!ok){$('msg').hidden=false;$('msg').textContent='Telefonen lar ikke dagboka lagre. Slå av privat nettlesing og åpne siden på nytt.'}
+else if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){$('msg').hidden=false;$('msg').textContent='Legg appen på hjemskjermen før du begynner: trykk Del eller menyen i nettleseren, og velg «Legg til på Hjem-skjerm». Åpne den derfra.'}
+route();chips();draw();navigator.storage?.persist?.().catch(()=>{});
+addEventListener('storage',()=>{read();draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){read();draw();chips()}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
